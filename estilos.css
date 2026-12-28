@@ -203,6 +203,7 @@ html[lang="en"] .idioma [data-idioma="en"] { background: var(--surface-2); color
 .caso-img { min-height: 360px; }
 .caso-img.ose { background-color: #E9EDF5; }
 .caso-img.ose img { object-position: top center; }
+.caso-img.ose img:first-child { object-position: center; }
 .caso-img.toproast { background-color: #F3EFE6; }
 .caso-img.nido { background-color: #F3EFE6; }
 .caso-img.nido img { object-position: center; }
