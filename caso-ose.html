@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-en="OSE · Bill lookup and payment redesign · Guillermo Lenzuén">OSE · Rediseño del flujo de consulta y pago · Guillermo Lenzuén</title>
+<meta content="Caso de estudio: rediseño del recorrido para consultar y pagar la factura de OSE. Investigación, arquitectura, UI, accesibilidad y testing con 20 personas." data-en-content="Case study: redesigning the journey to look up and pay the OSE water bill. Research, architecture, UI, accessibility and testing with 20 people." name="description"/>
+<link href="estilos.css" rel="stylesheet"/>
+</head>
+<body>
+<div aria-hidden="true" class="resplandor"></div>
+<header class="header">
+<a class="logo" href="index.html">Guillermo <span>Lenzuén</span></a>
+<nav aria-label="Principal" class="nav" data-en-aria-label="Main">
+<a data-en="Work" href="index.html#trabajos">Trabajos</a>
+<a data-en="About" href="index.html#sobre-mi">Sobre mí</a>
+<button aria-label="Cambiar idioma / Switch language" class="idioma" type="button"><span data-idioma="es">ESP</span><span data-idioma="en">ENG</span></button>
+<a class="btn btn-primario" data-en="Contact" href="index.html#contacto">Contacto</a>
+</nav>
+</header>
+<main>
+<!-- RESUMEN: problema, rol y resultados antes del primer scroll -->
+<section class="caso-hero">
+<div class="contenedor">
+<a class="volver" data-en="← All work" href="index.html#trabajos">← Todos los trabajos</a>
+<span class="eyebrow" data-en="Case study · Web · Public utility">Caso de estudio · Web · Servicio público</span>
+<h1 data-en="OSE: 80% completed the payment in a flow that used to get lost among other services">OSE: el 80% completó el pago en un flujo que antes se perdía entre trámites</h1>
+<p class="lead" data-en="Paying the water bill is a monthly task, but on the OSE website payment was buried among other services and jumped to a separate portal. I redesigned the lookup and payment journey to make it continuous, clear and accessible.">Pagar la factura del agua es una tarea mensual, pero en el sitio de OSE el pago estaba escondido entre trámites y saltaba a otro portal. Rediseñé el recorrido de consulta y pago para que sea continuo, claro y accesible.</p>
+<div class="ficha">
+<div><h4 data-en="My role">Mi rol</h4><p data-en="Product Designer · solo project, from research to prototype">Product Designer · proyecto individual, de la investigación al prototipo</p></div>
+<div><h4 data-en="Duration">Duración</h4><p data-en="4 to 6 weeks">Entre 4 y 6 semanas</p></div>
+<div><h4 data-en="Scope">Alcance</h4><p data-en="Research, architecture, UI, design system, accessibility and testing">Research, arquitectura, UI, design system, accesibilidad y testing</p></div>
+<div><h4 data-en="Tools">Herramientas</h4><p>Figma, UXtweak</p></div>
+</div>
+<div class="resultados">
+<div class="resultado"><strong>85%</strong><span data-en="checked their bills without help">consultó sus facturas sin ayuda</span></div>
+<div class="resultado"><strong>80%</strong><span data-en="completed the payment">completó el pago</span></div>
+<div class="resultado"><strong>70%</strong><span data-en="recovered from a declined payment">se recuperó de un pago rechazado</span></div>
+</div>
+<p class="nota" data-en="Prototype results with 20 people. Academic project for Advanced UX (Coder House), not implemented by OSE.">Resultados del prototipo con 20 personas. Proyecto académico de UX Avanzado (Coder House), no implementado por OSE.</p>
+<div class="imagen-marco">
+<img alt="Inicio rediseñado de OSE con el acceso a Trámites destacado" data-en-alt="Redesigned OSE home with Services access highlighted" height="1071" src="img/ose/inicio.jpg" width="1400"/>
+</div>
+</div>
+</section>
+<!-- 01 PROBLEMA -->
+<section class="bloque">
+<div class="contenedor bloque-grid">
+<header class="revelar"><span class="eyebrow" data-en="01 · Problem">01 · Problema</span><h2 data-en="Paying was a simple task hidden in a complex journey">Pagar era una tarea simple escondida en un recorrido complejo</h2></header>
+<div class="bloque-cuerpo revelar">
+<p class="cita" data-en="We observed that reaching the payment took several steps and switched portals, which caused backtracking and distrust right when money was at stake.">Observamos que el acceso al pago atravesaba varias etapas y cambiaba de portal, lo cual generaba retrocesos y desconfianza justo cuando había dinero en juego.</p>
+<p data-en="Someone who pays their bills from a banking app arrives with their account number and expects a direct path. Instead, search doesn't recognize &quot;bill payment&quot;, the &quot;Start payment&quot; button sends them to another portal with a different interface, and they have to solve a captcha. If there's nothing owed, the screen says &quot;Account: No Account&quot; with no explanation.">Una persona que paga sus cuentas desde la app del banco entra al sitio con su número de cuenta y espera un acceso directo. En cambio, el buscador no reconoce "pago de facturas", el botón "Iniciar pago" la lleva a otro portal con otra interfaz, y tiene que resolver un captcha. Si no tiene deuda, la pantalla dice "Cuenta: Sin Cuenta", sin explicar nada.</p>
+<div class="imagen-marco" style="margin-top:0;padding:24px">
+<img alt="Portal de servicios en línea actual de OSE, con campo de cuenta y captcha" data-en-alt="Current OSE online services portal, with account field and captcha" loading="lazy" src="img/ose/portal-actual.jpg" style="border-radius:8px;box-shadow:none"/>
+</div>
+<p class="pie" data-en='Current portal: a different interface, different labels, a captcha and the message "Account: No Account".'>Portal actual: otra interfaz, otros nombres, un captcha y el mensaje "Cuenta: Sin Cuenta".</p>
+</div>
+</div>
+</section>
+<!-- 02 INVESTIGACIÓN -->
+<section class="bloque">
+<div class="contenedor bloque-grid">
+<header class="revelar"><span class="eyebrow" data-en="02 · Research">02 · Investigación</span><h2 data-en="Where people get lost and why they distrust it">Dónde se pierde la gente y por qué desconfía</h2></header>
+<div class="bloque-cuerpo revelar">
+<div class="tarjetas dos">
+<div class="tarjeta"><span class="num" data-en="GOAL 1">OBJETIVO 1</span><p data-en="Understand where people get lost when looking for payment in the current architecture.">Entender dónde se pierden las personas al buscar el pago en la arquitectura actual.</p></div>
+<div class="tarjeta"><span class="num" data-en="GOAL 2">OBJETIVO 2</span><p data-en="Identify which moments of the journey cause distrust or drop-off.">Identificar qué momentos del recorrido generan desconfianza o abandono.</p></div>
+</div>
+<h3 data-en="Tree test with 6 participants" style="margin-bottom:16px">Tree test con 6 participantes</h3>
+<div class="tarjetas">
+<div class="tarjeta"><span class="grande" data-en="4 of 6">4 de 6</span><p data-en="reached the payment destination">llegaron al destino de pago</p></div>
+<div class="tarjeta"><span class="grande" data-en="3 of 4">3 de 4</span><p data-en="backtracked before finding it">retrocedieron antes de encontrarlo</p></div>
+<div class="tarjeta"><span class="grande" data-en="2 of 6">2 de 6</span><p data-en="ended up in the usage history">terminaron en el histórico de consumo</p></div>
+</div>
+<p data-en="A survey of &lt;strong&gt;15 people&lt;/strong&gt; about the current journey also revealed &lt;strong&gt;6 friction points, 4 of them high severity&lt;/strong&gt;, concentrated in reaching the payment and the portal switch.">Además, una consulta a <strong>15 personas</strong> sobre el recorrido actual mostró <strong>6 fricciones, 4 de severidad alta</strong>, concentradas en el acceso al pago y en el cambio de portal.</p>
+<h3 data-en="Key findings" style="margin:32px 0 16px">Hallazgos clave</h3>
+<div class="insight"><div><h4 data-en="Data">Dato</h4><p data-en="Only 4 of 6 found the payment, and 2 ended up in the usage history.">Solo 4 de 6 encontraron el pago, y 2 terminaron en el histórico de consumo.</p></div><div><h4>Insight</h4><p data-en="The architecture doesn't reflect the main intent: payment competes with similar-looking information.">La arquitectura no refleja la intención principal: el pago compite con información que se le parece.</p></div></div>
+<div class="insight"><div><h4 data-en="Data">Dato</h4><p data-en="The most severe friction appears when jumping to the external portal.">Las fricciones más graves aparecen al saltar al portal externo.</p></div><div><h4>Insight</h4><p data-en="Switching interfaces mid-payment breaks trust, even when the task is the same.">Cambiar de interfaz en medio de un pago rompe la confianza, aunque la tarea sea la misma.</p></div></div>
+<div class="insight"><div><h4 data-en="Data">Dato</h4><p data-en='"Account: No Account" appears when nothing is owed, with no further explanation.'>"Cuenta: Sin Cuenta" aparece cuando no hay deuda, sin más explicación.</p></div><div><h4>Insight</h4><p data-en="A state that doesn't explain what happened reads as a system error.">Un estado que no explica qué pasó se lee como un error del sistema.</p></div></div>
+</div>
+</div>
+</section>
+<!-- 03 PROCESO -->
+<section class="bloque">
+<div class="contenedor bloque-grid">
+<header class="revelar"><span class="eyebrow" data-en="03 · Process">03 · Proceso</span><h2 data-en="Six stages, each backed by evidence">Seis etapas, cada una con evidencia</h2></header>
+<div class="bloque-cuerpo revelar">
+<ol class="etapas">
+<li><h3 data-en="Strategy">Estrategia</h3><p data-en="Audit using Garrett's model, goals and provisional metrics.">Auditoría con el modelo de Garrett, objetivos y métricas provisionales.</p></li>
+<li><h3>Journey</h3><p data-en="Current journey, friction points and synthesis of findings.">Recorrido actual, fricciones y síntesis de hallazgos.</p></li>
+<li><h3 data-en="Architecture">Arquitectura</h3><p data-en="Tree test in UXtweak and a new navigation proposal.">Tree test en UXtweak y nueva propuesta de navegación.</p></li>
+<li><h3 data-en="Interaction">Interacción</h3><p data-en="Wireframes, main and alternative states.">Wireframes, estados principales y alternativos.</p></li>
+<li><h3 data-en="Content and system">Contenido y sistema</h3><p data-en="Microcopy, components and light/dark tokens.">Microcopy, componentes y tokens light/dark.</p></li>
+<li><h3 data-en="Accessibility and testing">Accesibilidad y test</h3><p data-en="POUR audit, testing with 20 people and RITE iteration.">Auditoría POUR, testing con 20 personas e iteración RITE.</p></li>
+</ol>
+</div>
+</div>
+</section>
+<!-- 04 SOLUCIÓN -->
+<section class="bloque">
+<div class="contenedor bloque-grid">
+<header class="revelar"><span class="eyebrow" data-en="04 · Solution">04 · Solución</span><h2 data-en="Three decisions tied to the findings">Tres decisiones conectadas con los hallazgos</h2></header>
+<div class="bloque-cuerpo">
+<article class="decision revelar">
+<span class="eyebrow" data-en="Decision 1">Decisión 1</span>
+<h3 data-en="Put the intent to pay up front">Poner la intención de pagar al frente</h3>
+<div class="porque">
+<div><h4 data-en="What I did">Qué hice</h4><p data-en="Bill lookup and payment are reached from Services, right from the home page. Usage history was kept separate.">El acceso a consultar y pagar sale de Trámites, desde el inicio. El histórico de consumo quedó separado.</p></div>
+<div><h4 data-en="Why">Por qué</h4><p data-en="The tree test showed 2 of 6 confused payment with usage history, and 3 of 4 backtracked before finding it.">El tree test mostró que 2 de 6 confundían el pago con el histórico, y 3 de 4 retrocedían antes de encontrarlo.</p></div>
+</div>
+<div class="pantallas">
+<figure><img alt="Inicio con acceso a Trámites" data-en-alt="Home with access to Services" loading="lazy" src="img/ose/inicio.jpg"/><figcaption data-en="Home · direct access to Services">Inicio · acceso directo a Trámites</figcaption></figure>
+<figure><img alt="Consulta de facturas por número de cuenta" data-en-alt="Bill lookup by account number" loading="lazy" src="img/ose/consulta.jpg"/><figcaption data-en="Lookup by account number">Consulta por número de cuenta</figcaption></figure>
+</div>
+</article>
+<article class="decision revelar">
+<span class="eyebrow" data-en="Decision 2">Decisión 2</span>
+<h3 data-en="A continuous four-step journey, without switching portals">Un recorrido continuo de cuatro pasos, sin cambiar de portal</h3>
+<div class="porque">
+<div><h4 data-en="What I did">Qué hice</h4><p data-en="Lookup, selection, review and confirmation within the same interface, with the amount and account always visible.">Consulta, selección, revisión y confirmación dentro de la misma interfaz, con el importe y la cuenta siempre visibles.</p></div>
+<div><h4 data-en="Why">Por qué</h4><p data-en="4 of the 6 friction points were high severity, concentrated in reaching the payment and the jump to the external portal.">4 de las 6 fricciones de severidad alta aparecían en el acceso al pago y en el salto al portal externo.</p></div>
+</div>
+<div class="pantallas cuatro">
+<figure><img alt="Paso 1: consulta" data-en-alt="Step 1: lookup" loading="lazy" src="img/ose/consulta.jpg"/><figcaption data-en="1 · Lookup">1 · Consulta</figcaption></figure>
+<figure><img alt="Paso 2: selección de facturas" data-en-alt="Step 2: bill selection" loading="lazy" src="img/ose/facturas.jpg"/><figcaption data-en="2 · Selection">2 · Selección</figcaption></figure>
+<figure><img alt="Paso 3: revisión del pago" data-en-alt="Step 3: payment review" loading="lazy" src="img/ose/revision.jpg"/><figcaption data-en="3 · Review">3 · Revisión</figcaption></figure>
+<figure><img alt="Paso 4: pago confirmado" data-en-alt="Step 4: payment confirmed" loading="lazy" src="img/ose/confirmado.jpg"/><figcaption data-en="4 · Confirmation">4 · Confirmación</figcaption></figure>
+</div>
+</article>
+<article class="decision revelar">
+<span class="eyebrow" data-en="Decision 3">Decisión 3</span>
+<h3 data-en="States that explain what happened and what to do">Estados que explican qué pasó y qué hacer</h3>
+<div class="porque">
+<div><h4 data-en="What I did">Qué hice</h4><p data-en="If there are no bills, it says so clearly. If a payment is declined, it offers to retry or switch cards. The confirmation shows the amount, account and transaction code.">Si no hay facturas, se dice con claridad. Si se rechaza el pago, se ofrece reintentar o cambiar de tarjeta. La confirmación muestra importe, cuenta y código de operación.</p></div>
+<div><h4 data-en="Why">Por qué</h4><p data-en='"Account: No Account" created distrust because it explained neither the result nor the next step.'>"Cuenta: Sin Cuenta" generaba desconfianza porque no explicaba el resultado ni el siguiente paso.</p></div>
+</div>
+<div class="pantallas">
+<figure><img alt="Estado de pago rechazado con opciones de reintentar o cambiar tarjeta" data-en-alt="Declined payment state with options to retry or switch card" loading="lazy" src="img/ose/rechazado.jpg"/><figcaption data-en="Payment declined · retry or switch card">Pago rechazado · reintentar o cambiar tarjeta</figcaption></figure>
+<figure><img alt="Pago confirmado con importe y código de operación" data-en-alt="Confirmed payment with amount and transaction code" loading="lazy" src="img/ose/confirmado.jpg"/><figcaption data-en="Payment confirmed · amount, account and code">Pago confirmado · importe, cuenta y código</figcaption></figure>
+</div>
+</article>
+<div class="tarjetas dos revelar">
+<div class="tarjeta"><span class="num" data-en="ACCESSIBILITY · DUE DATE">ACCESIBILIDAD · FECHA DE VENCIMIENTO</span><span class="grande">4,32 → 9,37:1</span><p data-en="Contrast of the due-date text on a light background.">Contraste del texto de vencimiento sobre fondo claro.</p></div>
+<div class="tarjeta"><span class="num" data-en="ACCESSIBILITY · SECONDARY BUTTON">ACCESIBILIDAD · BOTÓN SECUNDARIO</span><span class="grande">1,29 → 7,15:1</span><p data-en="Blue text on light blue: from nearly invisible to passing WCAG AA.">Texto azul sobre fondo celeste: de casi invisible a superar WCAG AA.</p></div>
+</div>
+</div>
+</div>
+</section>
+<!-- 05 VALIDACIÓN E IMPACTO -->
+<section class="bloque">
+<div class="contenedor bloque-grid">
+<header class="revelar"><span class="eyebrow" data-en="05 · Validation and impact">05 · Validación e impacto</span><h2 data-en="What worked and what didn't yet">Lo que funcionó y lo que todavía no</h2></header>
+<div class="bloque-cuerpo revelar">
+<p data-en="I tested the prototype with &lt;strong&gt;20 people&lt;/strong&gt; on three critical tasks of the journey.">Testeé el prototipo con <strong>20 personas</strong> en tres tareas críticas del recorrido.</p>
+<div class="tabla-scroll"><table class="tabla">
+<thead><tr><th data-en="Task">Tarea</th><th data-en="Success">Éxito</th><th data-en="Wrong clicks">Clics erróneos</th><th data-en="Drop-off">Abandono</th></tr></thead>
+<tbody>
+<tr><td data-en="Look up bills">Consultar facturas</td><td><strong>85%</strong></td><td>15%</td><td>5%</td></tr>
+<tr><td data-en="Pay">Pagar</td><td><strong>80%</strong></td><td>20%</td><td>10%</td></tr>
+<tr><td data-en="Recover from a decline">Recuperarse de un rechazo</td><td><strong>70%</strong></td><td>20%</td><td>15%</td></tr>
+</tbody>
+</table></div>
+<h3 data-en="Production targets" style="margin:32px 0 16px">Metas para producción</h3>
+<div class="tarjetas">
+<div class="tarjeta"><span class="grande">+25%</span><p data-en="payments started">pagos iniciados</p></div>
+<div class="tarjeta"><span class="grande">+20%</span><p data-en="payments completed">pagos finalizados</p></div>
+<div class="tarjeta"><span class="grande">−15%</span><p data-en="support contacts">contactos a soporte</p></div>
+</div>
+<p class="pie" data-en="Provisional targets, to be measured against a real baseline once the flow is implemented.">Metas provisionales, a medir contra una línea base real cuando el flujo se implemente.</p>
+</div>
+</div>
+</section>
+<!-- 06 APRENDIZAJES -->
+<section class="bloque">
+<div class="contenedor bloque-grid">
+<header class="revelar"><span class="eyebrow" data-en="06 · Learnings">06 · Aprendizajes</span><h2 data-en="Trade-offs and next iteration">Trade-offs y próxima iteración</h2></header>
+<div class="bloque-cuerpo revelar">
+<div class="tarjetas">
+<div class="tarjeta"><span class="num">TRADE-OFF</span><h3 data-en="Focus over scope">Foco antes que alcance</h3><p data-en="I redesigned only lookup and payment, not every OSE service. That let me test the most-used journey in depth.">Rediseñé solo consulta y pago, no todos los trámites de OSE. Así pude testear a fondo el recorrido que más se usa.</p></div>
+<div class="tarjeta"><span class="num">TRADE-OFF</span><h3 data-en="Account number over login">Cuenta antes que login</h3><p data-en="I kept identification by account number: fewer steps to pay, at the cost of not offering a personal history.">Mantuve la identificación por número de cuenta: menos pasos para pagar, a cambio de no ofrecer historial personal.</p></div>
+<div class="tarjeta"><span class="num" data-en="NEXT STEP">PRÓXIMO PASO</span><h3 data-en="Recovering from a decline">Recuperación ante rechazo</h3><p data-en="70% is the weak spot. The next version explains why a payment was declined and keeps the data when retrying.">El 70% es el punto débil. La próxima versión explica el motivo del rechazo y conserva los datos al reintentar.</p></div>
+</div>
+<p data-en="The core lesson: &lt;strong&gt;the happy path isn't enough&lt;/strong&gt;. Lookup and payment passed 80%, but recovering from a decline stayed at 70%. Error states are where trust is won or lost, and that's where the work continues.">El aprendizaje central: <strong>el camino feliz no alcanza</strong>. Consultar y pagar superaron el 80%, pero recuperarse de un rechazo quedó en 70%. Los estados de error son donde más se gana o se pierde la confianza, y donde sigue el trabajo.</p>
+<div class="acciones">
+<a class="btn btn-primario" data-en="Open interactive prototype ↗" href="https://www.figma.com/proto/GWNn4g2Gb66mZz9KbwBYe9/Template-Ux-Avanzado--OSE-?node-id=2308-62" rel="noopener" target="_blank">Abrir prototipo navegable ↗</a>
+<a class="btn btn-secundario" data-en="View on Behance ↗" href="https://www.behance.net/gallery/259788629/OSE-Rediseno-del-flujo-de-consulta-y-pago" rel="noopener" target="_blank">Ver en Behance ↗</a>
+</div>
+</div>
+</div>
+</section>
+<section class="siguiente">
+<div class="contenedor">
+<span class="eyebrow" data-en="Next case">Siguiente caso</span>
+<h2 data-en="TopRoast · Choosing the right café for today">TopRoast · Elegir la cafetería adecuada para hoy</h2>
+<a class="btn btn-primario" data-en="Read case →" href="caso-toproast.html">Leer caso →</a>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="contenedor">
+<span>© 2026 Guillermo Lenzuén · <a href="mailto:guillelencan@gmail.com">guillelencan@gmail.com</a></span>
+<a class="link-flecha" data-en="Back to home" href="index.html">Volver al inicio</a>
+</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title data-en="nido · Paying as a guest on mobile · Guillermo Lenzuén">nido · Pagar como invitado en el celular · Guillermo Lenzuén</title>
+<meta content="Caso de estudio: rediseño del checkout móvil de nido, una tienda de muebles, para comprar como invitado, ver el total desde el carrito y pagar en una sola página." data-en-content="Case study: redesigning the mobile checkout of nido, a furniture store, so people can buy as guests, see the total from the cart and pay on a single page." name="description"/>
+<link href="estilos.css" rel="stylesheet"/>
+</head>
+<body>
+<div aria-hidden="true" class="resplandor"></div>
+<header class="header">
+<a class="logo" href="index.html">Guillermo <span>Lenzuén</span></a>
+<nav aria-label="Principal" class="nav" data-en-aria-label="Main">
+<a data-en="Work" href="index.html#trabajos">Trabajos</a>
+<a data-en="About" href="index.html#sobre-mi">Sobre mí</a>
+<button aria-label="Cambiar idioma / Switch language" class="idioma" type="button"><span data-idioma="es">ESP</span><span data-idioma="en">ENG</span></button>
+<a class="btn btn-primario" data-en="Contact" href="index.html#contacto">Contacto</a>
+</nav>
+</header>
+<main>
+<section class="caso-hero">
+<div class="contenedor">
+<a class="volver" data-en="← All work" href="index.html#trabajos">← Todos los trabajos</a>
+<span class="eyebrow" data-en="Case study · Mobile · E-commerce">Caso de estudio · Mobile · E-commerce</span>
+<h1 data-en="nido: buying a piece of furniture without having to create an account">nido: comprar un mueble sin tener que crear una cuenta</h1>
+<p class="lead" data-en="A design challenge: rethink the mobile checkout of a furniture store so people can pay as guests, see the full total from the start and finish on a single page.">Un reto de diseño: repensar el checkout móvil de una tienda de muebles para que se pueda pagar como invitado, ver el total desde el principio y terminar en una sola página.</p>
+<div class="ficha">
+<div><h4 data-en="My role">Mi rol</h4><p data-en="Product Designer · solo challenge, from the problem to high fidelity">Product Designer · reto individual, del problema a la alta fidelidad</p></div>
+<div><h4 data-en="Context">Contexto</h4><p data-en="Design challenge for a mock interview (Coder House)">Reto de diseño para una entrevista simulada (Coder House)</p></div>
+<div><h4 data-en="Scope">Alcance</h4><p data-en="Benchmark, flow, wireframes, UI, accessibility and KPIs">Benchmark, flujo, wireframes, UI, accesibilidad y KPIs</p></div>
+<div><h4 data-en="Tools">Herramientas</h4><p>Figma</p></div>
+</div>
+<div class="resultados">
+<div class="resultado"><strong>70,22%</strong><span data-en="of shopping carts are abandoned on average (Baymard Institute, 2026)">de los carritos se abandona en promedio (Baymard Institute, 2026)</span></div>
+<div class="resultado"><strong>18%</strong><span data-en="abandon checkout when forced to create an account">abandona el checkout si lo obligan a crear una cuenta</span></div>
+<div class="resultado"><strong>1</strong><span data-en="single page for shipping, payment and confirmation">sola página para envío, pago y confirmación</span></div>
+</div>
+<p class="nota" data-en="Fictional store and proposal not yet tested with users: the figures describe the problem, not the result.">Tienda ficticia y propuesta todavía sin testear con usuarios: las cifras describen el problema, no el resultado.</p>
+<div class="imagen-marco calida">
+<img alt="Portada del caso: nido, pagar como invitado en el celular, con la pantalla de confirmación del checkout en un iPhone" data-en-alt="Case study cover: nido, paying as a guest on mobile, with the checkout confirmation screen on an iPhone" data-en-src="img/nido/hero-en.jpg" height="1000" src="img/nido/hero.jpg" width="2000"/>
+</div>
+</div>
+</section>
+<section class="bloque">
+<div class="contenedor bloque-grid">
+<header class="revelar"><span class="eyebrow" data-en="01 · Problem">01 · Problema</span><h2 data-en="On mobile, people drop out right before paying">En el celular, la gente se va justo antes de pagar</h2></header>
+<div class="bloque-cuerpo revelar">
+<p class="cita" data-en="Furniture is bought a few times in a lifetime. Asking an occasional buyer to create an account, hiding the shipping cost until the end and making them fill in a long form are three reasons to leave the purchase halfway.">Un mueble se compra pocas veces en la vida. Pedirle a un comprador ocasional que cree una cuenta, esconderle el costo de envío hasta el final y hacerlo completar un formulario largo son tres motivos para dejar la compra a mitad de camino.</p>
+<div class="tarjetas">
+<div class="tarjeta"><span class="num">BAYMARD</span><span class="grande">40%</span><p data-en="abandon because of high extra costs">abandona por costos extra altos</p></div>
+<div class="tarjeta"><span class="num">BAYMARD</span><span class="grande">19%</span><p data-en="don't trust the site with their card">desconfía de pagar con tarjeta</p></div>
+<div class="tarjeta"><span class="num">BAYMARD</span><span class="grande">17%</span><p data-en="find the checkout too long or complicated">encuentra el checkout largo o complicado</p></div>
+</div>
+<p data-en="&lt;strong&gt;User:&lt;/strong&gt; an occasional buyer, on their phone, who wants speed and to see the total. &lt;strong&gt;Assumptions:&lt;/strong&gt; no saved account or card; shipping cost and date depend on the area; the store's design system and payment gateway already exist; the challenge covers the happy path."><strong>Usuario:</strong> un comprador ocasional, desde el celular, que quiere rapidez y ver el total. <strong>Supuestos:</strong> no tiene cuenta ni tarjeta guardada; el costo y la fecha de envío dependen de la zona; el design system y la pasarela de pago de la tienda ya existen; el reto cubre el camino ideal.</p>
+</div>
+</div>
+</section>
+<section class="bloque">
+<div class="contenedor bloque-grid">
+<header class="revelar"><span class="eyebrow" data-en="02 · Process">02 · Proceso</span><h2 data-en="Three paths, one chosen">Tres caminos, uno elegido</h2></header>
+<div class="bloque-cuerpo revelar">
+<p data-en="I reviewed how two furniture stores solve their checkout and sketched three alternatives:">Revisé cómo resuelven el checkout dos tiendas de muebles y boceté tres alternativas:</p>
+<ol class="etapas">
+<li><h3 data-en="A · Separate screens">A · Pantallas separadas</h3><p data-en="Clear, but more page loads and an account choice screen">Clara, pero suma cargas de página y una pantalla para elegir cuenta</p></li>
+<li><h3 data-en="B · One page, collapsible steps">B · Una página, pasos desplegables</h3><p data-en="Shipping → Payment → Confirmation">Envío → Pago → Confirmación</p></li>
+<li><h3 data-en="C · Express payment first">C · Pago express primero</h3><p data-en="Digital wallets at the top">Billeteras digitales arriba</p></li>
+</ol>
+<p data-en="&lt;strong&gt;I chose B and brought in C's express payment:&lt;/strong&gt; one topic per section lowers cognitive load, locked steps show how much is left, and the guest never has to choose an account." style="margin-top:24px"><strong>Elegí B y le sumé el pago express de C:</strong> un tema por sección baja la carga cognitiva, los pasos bloqueados muestran cuánto falta y el invitado nunca tiene que elegir una cuenta.</p>
+<div class="imagen-marco calida" style="margin-top:8px"><img alt="Los cuatro wireframes del flujo: carrito y envío, pago, confirmación y pedido confirmado" data-en-alt="The four wireframes of the flow: cart and shipping, payment, confirmation and order confirmed" loading="lazy" src="img/nido/wireframes.jpg"/></div>
+</div>
+</div>
+</section>
+<section class="bloque">
+<div class="contenedor bloque-grid">
+<header class="revelar"><span class="eyebrow" data-en="03 · Solution">03 · Solución</span><h2 data-en="Ask only for what's needed, and say why">Pedir solo lo necesario, y explicar para qué</h2></header>
+<div class="bloque-cuerpo">
+<article class="decision revelar">
+<span class="eyebrow" data-en="Decision 1">Decisión 1</span>
+<h3 data-en="The total with shipping, visible from the cart">El total con envío, visible desde el carrito</h3>
+<div class="porque">
+<div><h4 data-en="What I did">Qué hice</h4><p data-en="The cart shows an estimated shipping cost for the area and the final total before the checkout starts. Once filled in, the order summary stays pinned at the top.">El carrito muestra un envío estimado según la zona y el total final antes de empezar el checkout. Después, el resumen del pedido queda fijo arriba.</p></div>
+<div><h4 data-en="Why">Por qué</h4><p data-en="It is the main reason for abandonment: 40% leave because of extra costs that show up late.">Es el principal motivo de abandono: el 40% se va por costos extra que aparecen tarde.</p></div>
+</div>
+</article>
+<article class="decision revelar">
+<span class="eyebrow" data-en="Decision 2">Decisión 2</span>
+<h3 data-en="Guest by default; the account comes after paying">Invitado por defecto; la cuenta, después de pagar</h3>
+<div class="porque">
+<div><h4 data-en="What I did">Qué hice</h4><p data-en="The checkout starts as a guest, with a discreet link for those who already have an account. Creating one is offered on the order confirmation screen, with just a password.">El checkout arranca como invitado, con un link discreto para quien ya tiene cuenta. Crear una se ofrece en la pantalla de pedido confirmado, solo con una contraseña.</p></div>
+<div><h4 data-en="Why">Por qué</h4><p data-en="An occasional buyer gets nothing out of an account before buying; after buying, it's useful for tracking the delivery.">A un comprador ocasional la cuenta no le aporta nada antes de comprar; después, le sirve para seguir la entrega.</p></div>
+</div>
+</article>
+<article class="decision revelar">
+<span class="eyebrow" data-en="Decision 3">Decisión 3</span>
+<h3 data-en="Express payment, with only two options">Pago express, con solo dos opciones</h3>
+<div class="porque">
+<div><h4 data-en="What I did">Qué hice</h4><p data-en="Apple Pay and Google Pay go first in the payment step, and the card form below.">Apple Pay y Google Pay van primero en el paso de pago, y el formulario de tarjeta debajo.</p></div>
+<div><h4 data-en="Why">Por qué</h4><p data-en="Wallets skip typing card details on a phone, and limiting them to two keeps the choice quick (Hick's law).">Las billeteras evitan tipear la tarjeta en el celular, y limitarlas a dos mantiene la elección rápida (Ley de Hick).</p></div>
+</div>
+<div class="pantallas cuatro" style="background:#F3EFE6;padding:16px;border-radius:8px">
+<figure style="background:none;padding:0"><img alt="Carrito con el total y envío estimado" data-en-alt="Cart with total and estimated shipping" loading="lazy" src="img/nido/s1-carrito.jpg"/><figcaption data-en="1 · Cart + Shipping">1 · Carrito + Envío</figcaption></figure>
+<figure style="background:none;padding:0"><img alt="Paso de pago con Apple Pay, Google Pay y tarjeta" data-en-alt="Payment step with Apple Pay, Google Pay and card" loading="lazy" src="img/nido/s2-pago.jpg"/><figcaption data-en="2 · Payment">2 · Pago</figcaption></figure>
+<figure style="background:none;padding:0"><img alt="Confirmación con el desglose del total" data-en-alt="Confirmation with the total breakdown" loading="lazy" src="img/nido/s3-confirmacion.jpg"/><figcaption data-en="3 · Confirmation">3 · Confirmación</figcaption></figure>
+<figure style="background:none;padding:0"><img alt="Wireframe del pedido confirmado con la creación de cuenta opcional" data-en-alt="Wireframe of the confirmed order with optional account creation" loading="lazy" src="img/nido/s4-cuenta.jpg"/><figcaption data-en="4 · Order confirmed">4 · Pedido confirmado</figcaption></figure>
+</div>
+</article>
+<article class="decision revelar">
+<span class="eyebrow" data-en="Decision 4">Decisión 4</span>
+<h3 data-en="Accessible fields and one main button per step">Campos accesibles y un botón principal por paso</h3>
+<div class="porque">
+<div><h4 data-en="What I did">Qué hice</h4><p data-en="48 px fields with labels that are always visible, text contrast above 4.5:1, and a single wide button per step within thumb reach.">Campos de 48 px con etiquetas siempre visibles, texto con contraste mayor a 4,5:1 y un único botón ancho por paso, al alcance del pulgar.</p></div>
+<div><h4 data-en="Why">Por qué</h4><p data-en="Labels that don't disappear help when correcting an error, and a big, well-placed target is faster to tap (Fitts's law).">Las etiquetas que no desaparecen ayudan a corregir un error, y un objetivo grande y bien ubicado se toca más rápido (Ley de Fitts).</p></div>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section class="bloque">
+<div class="contenedor bloque-grid">
+<header class="revelar"><span class="eyebrow" data-en="04 · Trade-offs and KPIs">04 · Trade-offs y KPIs</span><h2 data-en="What I left out and how I'd measure it">Lo que dejé afuera y cómo lo mediría</h2></header>
+<div class="bloque-cuerpo revelar">
+<div class="insight"><div><h4 data-en="Left out">Lo que dejé afuera</h4><p data-en="Error cases (a declined card), in-store pickup and instalments, and testing with users.">Los casos de error (tarjeta rechazada), el retiro en tienda y las cuotas, y la prueba con usuarios.</p></div><div><h4 data-en="Why">Por qué</h4><p data-en="The challenge had a limited time, so I prioritized the happy path. They are the first next step.">El reto tenía un tiempo acotado y prioricé el camino ideal. Son el primer paso siguiente.</p></div></div>
+<div class="insight"><div><h4 data-en="Main KPI">KPI principal</h4><p data-en="Mobile checkout abandonment rate.">Abandono del checkout en el celular.</p></div><div><h4 data-en="Supporting KPIs">KPIs de apoyo</h4><p data-en="Guest conversion, time to pay, errors per field and % who create an account after buying.">Conversión de invitados, tiempo hasta pagar, errores por campo y % que crea cuenta después de comprar.</p></div></div>
+</div>
+</div>
+</section>
+<section class="bloque">
+<div class="contenedor bloque-grid">
+<header class="revelar"><span class="eyebrow" data-en="05 · Learnings">05 · Aprendizajes</span><h2 data-en="Removing steps isn't the same as removing what matters">Sacar pasos no es lo mismo que sacar lo importante</h2></header>
+<div class="bloque-cuerpo revelar">
+<p data-en="The easy way to shorten a checkout is to cut. But delivering a piece of furniture needs certain data. The decision was to keep only that data and explain what each one is for, so the request doesn't feel like an obstacle.">La forma fácil de acortar un checkout es recortar. Pero entregar un mueble necesita ciertos datos. La decisión fue quedarme solo con esos y explicar para qué sirve cada uno, para que el pedido no se viva como una traba.</p>
+<p data-en="It's the same thing I learned receiving suppliers at a supermarket: a control people understand gets done faster than one that's imposed.">Es lo mismo que aprendí recibiendo proveedores en un supermercado: un control que se entiende se cumple más rápido que uno impuesto.</p>
+</div>
+</div>
+</section>
+<section class="siguiente">
+<div class="contenedor">
+<span class="eyebrow" data-en="Next case">Siguiente caso</span>
+<h2 data-en="OSE · Redesigning the bill lookup and payment flow">OSE · Rediseño del flujo de consulta y pago</h2>
+<a class="btn btn-primario" data-en="Read case →" href="caso-ose.html">Leer caso →</a>
+</div>
+</section>
+</main>
+<footer class="footer">
+<div class="contenedor">
+<span>© 2026 Guillermo Lenzuén · <a href="mailto:guillelencan@gmail.com">guillelencan@gmail.com</a></span>
+<a class="link-flecha" data-en="Back to home" href="index.html">Volver al inicio</a>
+</div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
